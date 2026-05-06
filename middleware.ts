@@ -27,24 +27,25 @@ export async function middleware(req: NextRequest) {
 
   const { pathname } = req.nextUrl;
 
-  // 🔒 Protect docs
-  if (!user && pathname.startsWith("/content/docs")) {
-    return NextResponse.redirect(new URL("/login", req.url));
+  // 🔒 PROTECT DOCS
+  if (!user && pathname.startsWith("/docs")) {
+    const url = req.nextUrl.clone();
+    url.pathname = "/login";
+
+    // 🔥 store original URL
+    url.searchParams.set("redirect", pathname);
+
+    return NextResponse.redirect(url);
   }
 
-  // 🔁 Redirect docs root
+  // 🔁 redirect docs root
   if (pathname === "/docs") {
     return NextResponse.redirect(new URL("/docs/introduction", req.url));
-  }
-
-  // 🔁 Prevent logged-in users from seeing login
-  if (user && pathname === "/login") {
-    return NextResponse.redirect(new URL("/docs", req.url));
   }
 
   return res;
 }
 
 export const config = {
-  matcher: ["/docs/:path*", "/login"],
+  matcher: ["/docs/:path*"],
 };

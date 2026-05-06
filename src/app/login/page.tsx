@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
-
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { supabaseClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  // 🔥 GET ORIGINAL PAGE USER WANTED
+  const redirectTo = searchParams.get("redirect") || "/dashboard2";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -27,11 +30,13 @@ export default function LoginPage() {
       return;
     }
 
-    // 🔥 FORCE SESSION REFRESH
+    // 🔥 refresh session (good practice)
     await supabaseClient.auth.getSession();
 
-    router.push("/dashboard2");
+    // 🚀 redirect to original page
+    router.push(redirectTo);
   };
+
   return (
     <div className="flex items-center justify-center h-screen">
       <div className="w-88 p-6 border rounded-lg shadow-md">

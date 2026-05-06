@@ -1,4 +1,4 @@
-export default {
+const meta = {
   reference: "Reference",
   login: "Login",
   home: "Home",
@@ -9,3 +9,5 @@ export default {
   dashboard: "Dashboard",
   teamleader: "Team Leader Report",
 };
+
+export default meta;
